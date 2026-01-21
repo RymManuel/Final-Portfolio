@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
+import EmailSignatureSection from './EmailSignatureSection';
 
 // Profile and certificate images
 const profileImage = "https://d64gsuwffb70l.cloudfront.net/695ea1b3a50fcf7f7bffbc20_1767809485113_e5a181a0.jpg";
@@ -96,7 +97,7 @@ const AppLayout: React.FC = () => {
   const skillsRef = useRef<HTMLDivElement>(null);
   
   const fullName = "Rym Manuel Diestro";
-  const sections = ['home', 'about', 'skills', 'projects', 'certificates', 'contact'];
+  const sections = ['home', 'about', 'skills', 'projects', 'certificates', 'email-signature', 'contact'];
 
   // Visitor counter - increment on page load
   useEffect(() => {
@@ -660,6 +661,9 @@ const AppLayout: React.FC = () => {
             </div>
           </div>
         </section>
+
+        {/* Email Signature Section */}
+        <EmailSignatureSection focusMode={focusMode} activeSection={activeSection} />
 
         {/* Contact Section */}
         <section 
